@@ -1,4 +1,4 @@
-Caffeinated Beverage allows the means to easily customize the default structure of your Laravel 5 application. This means you can take the default Laravel framework structure:
+Structure Beverage allows the means to easily customize the default structure of your Laravel 5 application. This means you can take the default Laravel framework structure:
 
 ```
 laravel5/
