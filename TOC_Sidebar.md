@@ -5,4 +5,4 @@
 ---
 
 ##### Usage
-- [Customize Directory Structure](Customize-Directory-Structure)
+- [Structure Beverage](Structure-Beverage)
