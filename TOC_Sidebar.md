@@ -5,4 +5,5 @@
 ---
 
 ##### Usage
+- [Repository Beverage](Repository-Beverage)
 - [Structure Beverage](Structure-Beverage)
