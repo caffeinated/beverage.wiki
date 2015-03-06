@@ -38,7 +38,12 @@ $app = new Caffeinated\Beverage\Application(
 
 The Caffeinated Beverage Application extends the Illuminate Foundation Application and adds the ability to customize the directories via the provided `beverage` config file.
 
-Now you may configure any of the base paths as you like! Though do note, that some paths require a little more setup than others. Read on to find out how to configure these paths.
+Now you may configure any of the base paths as you like! Though do note, that some paths require a little more setup than others.
+
+- [Setting a Custom Config Path](#setting-a-custom-config-path)
+- [Changing The Bootstrap Path](#changing-the-bootstrap-path)
+
+Read on to find out how to configure these paths, or use the above links to jump directly to any section.
 
 Setting a Custom Config Path
 ----------------------------
