@@ -6,6 +6,7 @@ Out of the box, Repository Beverage provides the following repository implementa
 
 ```php
 // Common CRUD methods
+public function with($relationships);
 public function getAll($orderBy = array('id', 'asc'));
 public function getAllPaginated($orderBy = array('id', 'asc'), $perPage = 25);
 public function find($id);
@@ -34,6 +35,28 @@ interface YourRepositoryInterface extends RepositoryInterface
     // Add any additional methods here that you may need.
 }
 ```
+
+### YourRepository
+Create your repository class that implements `YourRepositoryInterface` and extends `Caffeinated\Beverage\Repositories\AbstractEloquentRepository`.
+
+In order for Repository Beverage to know what Model class it should use, simply set a protected variable `$namespace` with the full namespace to your Model class:
+
+```php
+<?php
+namespace App\Repositories;
+
+use Caffeinated\Beverage\Repositories\AbstractEloquentRepository;
+
+class YourRepository extends AbstractEloquentRepository implements YourRepositoryInterface
+{
+    /**
+     * @var string
+     */
+    protected $namespace = 'App\YourModel';
+}
+```
+
+Finally, this is where you would implement any custom methods that you may have defined in `YourRepositoryInterface`. Otherwise, there's nothing else for you to do here!
 
 ---
 
