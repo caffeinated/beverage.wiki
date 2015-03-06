@@ -25,3 +25,15 @@ laravel5/
 	|-- storage/
 	|-- tests/
 ```
+
+Instantiate Caffeinated Beverage Application
+--------------------------------------------
+First off, you'll need to use the Caffeinated Beverage Application instance in place of Laravel's Illuminate Foundation Application. Simply replace it within the `bootstrap/app.php` file like so:
+
+```php
+$app = new Caffeinated\Beverage\Application(
+	realpath(__DIR__.'/../')
+);
+```
+
+The Caffeinated Beverage Application extends the Illuminate Foundation Application and adds the ability to customize the directories via a config file provided.
