@@ -6,13 +6,14 @@ Out of the box, Repository Beverage provides the following repository implementa
 
 ```php
 // Common CRUD methods
-public function with($relationships);
+public function delete($id);
+public function find($id);
+public function findBySlug($slug);
 public function getAll($orderBy = array('id', 'asc'));
 public function getAllPaginated($orderBy = array('id', 'asc'), $perPage = 25);
-public function find($id);
 public function store($request);
 public function update($id, $request);
-public function delete($id);
+public function with($relationships);
 
 // Additional candy methods
 public function dropdown($name, $value);
