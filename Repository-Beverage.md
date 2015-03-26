@@ -59,6 +59,33 @@ class YourRepository extends AbstractEloquentRepository implements YourRepositor
 
 Finally, this is where you would implement any custom methods that you may have defined in `YourRepositoryInterface`. Otherwise, there's nothing else for you to do here!
 
+Events
+------
+Repository Beverage will fire off events at key moments during the create, update, and delete processes if you desire to make use of them.
+
+| Event | Description | Arguments |
+|-------|-------------|-----------|
+| `creating` | Fired prior to persisting a new entry in the database. | `$request` |
+| `created`  | Fired after a new entry was persisted in the database. | `$created` (new entry) |
+| `updating` | Fired prior to updating an existing entry in the database. | `$id`, `$request` |
+| `updated`  | Fired after an existing entry was updated in the database. | `$id`, `$updated` (updated entry) |
+| `deleting` | Fired prior to deleting an existing entry from the database. | `$id` |
+| `deleted`  | Fired after an existing entry was deleted from the database. | `$id`, `$deleted` (deleted entry) |
+
+### Usage
+In order to make use of the provided events, you must declare which events you'd like to use as well as supply the namespace to your event handler. You can do this by defining a protected `$fireEvents` array within your repository implementation:
+
+```php
+/**
+ * @var array
+ */
+protected $fireEvents = [
+    'created' => 'YourCreatedEventHandler',
+    'updated' => 'YourUpdatedEventHandler',
+    'deleted' => 'YourDeletedEventHandler'
+];
+```
+
 ---
 
-If you'd like to read more on this, the Repository Beverage was heavily influenced by the article "[A Pattern for Reusable Repository Design in Laravel](http://slashnode.com/reusable-repository-design-in-laravel/)" by Corey McMahon.
+If you'd like to read more on repository abstraction, the Repository Beverage was heavily influenced by the article "[A Pattern for Reusable Repository Design in Laravel](http://slashnode.com/reusable-repository-design-in-laravel/)" by Corey McMahon.
